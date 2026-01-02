@@ -1,0 +1,14 @@
+services:
+  template-service:
+    image: golang-test:v1.0.0
+    stdin_open: true
+    tty: true
+    container_name: template-service
+    env_file:
+      - .env
+    ports:
+      - 8090:8090
+    volumes:
+      - ./logs:/app/cmd/logs
+      - ./ssl:/app/ssl
+      - ./config.yml:/app/cmd/config.yml

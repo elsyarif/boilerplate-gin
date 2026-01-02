@@ -1,0 +1,64 @@
+app:
+  name: 'boilerplate-gin'
+  environment: 'development'
+  base_dir: ''
+
+http_server:
+  port: '5005'
+  timeout: 10s
+  read_timeout: 10s
+  write_timeout: 10s
+  use_ssl: false
+  use_http2: false
+  ssl_cert: 'ssl/cert.pem'
+  ssl_key: 'ssl/cert-key.pem'
+  ssl_ca: ''
+
+http_client:
+  insecure_skip_verify: true
+  use_ssl: true
+  timeout: 10s
+  retry_count: 2
+  retry_wait_time: 1s
+
+grpc_server:
+  address: ':4002'
+  timeout: 10s
+  use_ssl: true
+  ssl_cert: 'ssl/cert.pem'
+  ssl_key: 'ssl/cert-key.pem'
+  ssl_ca: ''
+  with_reflection: true
+
+grpc_client:
+  use_ssl: true
+  other_service: "other:4005"
+
+mysql:
+  driver_name: 'mysql'
+  url: 'root:root@tcp(localhost:4406)/db_wec_fmc?parseTime=true&loc=Asia%2FJakarta'
+  max_idle_con: 20
+  max_open_con: 25
+  max_life_time: 5m
+
+redis:
+  address: ''
+  password: ''
+  db: 0
+
+logs:
+  level: 'debug'
+  path: 'logs'
+  name: 'service'
+
+rabbitmq:
+  server_exchange: 'rpc_server_'
+  client_exchange: 'rpc_client_'
+  url: 'amqp://guest:guest@localhost:5672/'
+  url_ssl: 'amqps://guest:guest@localhost:5671/'
+  use_ssl: true
+  cert_path: "ssl/rabbitmq/ca_certificate.pem"
+  client_cert_path: "ssl/rabbitmq/client_certificate.pem"
+  client_key_path: "ssl/rabbitmq/client_key.pem"
+  x_delay: 10
+  queue_name: "testing"
